@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: virtual-library-backend
+  
+  # MongoDB configuration
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/virtual_library}
+
+  # Exclude Redis by default to prevent connection errors when Redis is not running
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+  # Email Configuration (defaults to mock console/no-op, but configured for local SMTP)
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:1025}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+        debug: false
+
+  # File upload size limits
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# Custom Application Properties
+app:
+  jwt:
+    # 512-bit HS512 secret string: base64 encoded for "virtual_library_secure_jwt_token_secret_key_which_is_super_long_and_secure_2026"
+    secret: dmlydHVhbF9saWJyYXJ5X3NlY3VyZV9qd3RfdG9rZW5fc2VjcmV0X2tleV93aGljaF9pc19zdXBlcl9sb25nX2FuZF9zZWN1cmVfMjAyNg==
+    expirationMs: 86400000 # 24 Hours
+  
+  upload:
+    dir: ${APP_UPLOAD_DIR:./uploads}
+
+logging:
+  level:
+    org:
+      springframework:
+        security: INFO

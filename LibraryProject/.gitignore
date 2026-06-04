@@ -1,0 +1,58 @@
+# Root Git ignore for Project
+
+# Java / Maven
+/backend/target/
+/backend/**/*.class
+/backend/*.log
+/backend/.idea/
+/backend/*.iml
+/backend/.settings/
+/backend/.project
+/backend/.classpath
+
+# Spring Boot / local env
+/backend/*.log
+/backend/*.pid
+/backend/*.seed
+/backend/*-env.properties
+/backend/*.env
+
+# Node / Frontend
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env
+/frontend/*.local
+/frontend/.vite/
+/frontend/.cache/
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*
+/frontend/pnpm-debug.log*
+/frontend/.DS_Store
+
+# Uploads / generated files
+/uploads/
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Optional npm lock files if not committed
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
